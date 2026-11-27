@@ -22,7 +22,7 @@ export default function GameScreen() {
   const [finished, setFinished] = useState(false);
   const [seconds, setSeconds] = useState(0);
 
-  // timer: só conta quando não está pausado nem terminado
+  // timer only runs while the game is not paused or finished
   useEffect(() => {
     if (paused || finished) return;
     const id = setInterval(() => setSeconds((s) => s + 1), 1000);
@@ -32,7 +32,7 @@ export default function GameScreen() {
   function setCell(value: number) {
     if (!selected || finished) return;
     const { row, col } = selected;
-    if (game.puzzle[row][col] !== 0) return; // célula fixa
+    if (game.puzzle[row][col] !== 0) return; // given cell
 
     const board = game.board.map((r) => [...r]);
     board[row][col] = value;
@@ -58,11 +58,13 @@ export default function GameScreen() {
       <View style={styles.header}>
         <Text style={styles.timer}>{mm}:{ss}</Text>
         <Pressable onPress={() => setPaused(true)}>
-          <Text style={styles.pause}>Pausar</Text>
+          <Text style={styles.pause}>Pause</Text>
         </Pressable>
       </View>
 
-      {finished && <Text style={styles.win}>Parabéns! Você completou o Sudoku!</Text>}
+      {finished && (
+        <Text style={styles.win}>Congratulations! You solved the Sudoku!</Text>
+      )}
 
       <Board
         board={game.board}

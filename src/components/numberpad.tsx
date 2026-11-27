@@ -16,7 +16,7 @@ export function NumberPad({ onNumber, onErase }: Props) {
         ))}
       </View>
       <Pressable style={styles.erase} onPress={onErase}>
-        <Text style={styles.eraseText}>Apagar</Text>
+        <Text style={styles.eraseText}>Erase</Text>
       </Pressable>
     </View>
   );
